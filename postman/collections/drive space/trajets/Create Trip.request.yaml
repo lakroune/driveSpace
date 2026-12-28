@@ -1,0 +1,34 @@
+$kind: http-request
+url: "{{baseUrl}}/api/trip"
+method: POST
+headers:
+  - key: Authorization
+    value: "Bearer {{accessToken}}"
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "vehicleId": {{vehicleId}},
+      "departureCity": "Casablanca",
+      "arrivalCity": "Rabat",
+      "departureTime": "2026-12-30T08:00:00",
+      "offeredSeats": 3,
+      "status": "PUBLIE",
+      "stopPoints": [
+        {
+          "city": "Casablanca",
+          "stopOrder": 1,
+          "passageTime": "08:00:00",
+          "priceFromDeparture": 0.00
+        },
+        {
+          "city": "Rabat",
+          "stopOrder": 2,
+          "passageTime": "09:00:00",
+          "priceFromDeparture": 35.00
+        }
+      ]
+    }
+order: 1000
