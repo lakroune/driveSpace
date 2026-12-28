@@ -11,7 +11,9 @@ services:
       - pgdata:/var/lib/postgresql
 
   app:
-    build: .
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
     depends_on:
       - postgres
     environment:
@@ -22,7 +24,7 @@ services:
       JWT_EXPIRATION_MS: ${JWT_EXPIRATION_MS}
       JWT_REFRESH_EXPIRATION_MS: ${JWT_REFRESH_EXPIRATION_MS}
     ports:
-      - "${APP_HOST_PORT}:8081"
+      - "${APP_HOST_PORT}:8083"
 
 volumes:
   pgdata:
