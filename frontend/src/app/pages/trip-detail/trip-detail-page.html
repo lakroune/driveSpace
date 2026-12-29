@@ -1,3 +1,18 @@
 <main class="trip-detail-page">
-  <h1>Trajet Detail</h1>
+  <h1>Détail du trajet</h1>
+
+  <p class="trip-id">Trajet n° {{ tripId }}</p>
+
+  <section class="trip-summary" aria-label="Résumé du trajet">
+    <h2>{{ departure }} → {{ arrival }}</h2>
+    <p>Départ : {{ departureTime }}</p>
+    <p>Arrivée : {{ arrivalTime }}</p>
+    <p>Prix par place : {{ pricePerPlace }} DH</p>
+    <p>Places restantes : {{ remainingSeats }}</p>
+  </section>
+
+  <section class="trip-segment" aria-label="Prix du segment">
+    <h2>Réserver un segment</h2>
+    <p>Prix calculé : {{ segmentPrice }} DH</p>
+  </section>
 </main>

@@ -1,9 +1,30 @@
 .trip-detail-page {
   min-height: 100vh;
   display: grid;
-  place-items: center;
+  align-content: start;
+  gap: 1rem;
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 2rem;
 }
 
-h1 {
+h1,
+h2,
+p {
   margin: 0;
+}
+
+.trip-summary,
+.trip-segment {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1.25rem;
+  border: 1px solid #85b1ea;
+  border-radius: 0.75rem;
+  background: #ffffff;
+  box-shadow: 0 4px 12px rgb(15 23 42 / 8%);
+}
+
+.trip-id {
+  color: #475569;
 }

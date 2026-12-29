@@ -11,4 +11,4 @@ import { LinkComponent } from '../../shared/link/link.component';
   templateUrl: './trips-page.html',
   styleUrl: './trips-page.css',
 })
-export class TripsPage { }
+export class TripsPageComponent { }
