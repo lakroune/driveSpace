@@ -1,4 +1,35 @@
 <main class="trips-page">
   <h1>Trajets</h1>
   <app-button label="Créer un trajet"></app-button>
+  <app-input placeholder="Rechercher un trajet"></app-input>
+
+  <section class="trips-grid" aria-label="Liste des trajets">
+    <app-trip-card
+      title="Trajet 1"
+      subtitle="Ville A - Ville B"
+      content="Voir plus">
+    </app-trip-card>
+    <app-trip-card
+      title="Trajet 2"
+      subtitle="Ville C - Ville D"
+      content="Voir plus">
+    </app-trip-card>
+    <app-trip-card
+      title="Trajet 3"
+      subtitle="Ville E - Ville F"
+      content="Voir plus">
+    </app-trip-card>
+
+    <app-trip-card
+      title="Trajet 4"
+      subtitle="Ville G - Ville H"
+      content="Voir plus">
+    </app-trip-card>
+    <app-trip-card
+      title="Trajet 5"
+      subtitle="Ville I - Ville J"
+      content="Voir plus"
+      actionLabel="Réserver">
+    </app-trip-card>
+  </section>
 </main>

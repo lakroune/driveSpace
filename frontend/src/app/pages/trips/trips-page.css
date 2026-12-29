@@ -1,7 +1,22 @@
 .trips-page {
   min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 2rem;
+}
+
+.trips-grid {
+  width: min(100%, 72rem);
   display: grid;
-  place-items: center;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1.25rem;
+  align-items: stretch;
+}
+
+.trips-grid app-trip-card {
+  min-width: 0;
 }
 
 h1 {
