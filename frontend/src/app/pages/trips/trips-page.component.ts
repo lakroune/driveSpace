@@ -8,7 +8,7 @@ import { LinkComponent } from '../../shared/link/link.component';
   selector: 'app-trips-page',
   standalone: true,
   imports: [ButtonComponent, TripCardComponent, InputComponent, LinkComponent],
-  templateUrl: './trips-page.html',
-  styleUrl: './trips-page.css',
+  templateUrl: './trips-page.component.html',
+  styleUrl: './trips-page.component.css',
 })
 export class TripsPageComponent { }

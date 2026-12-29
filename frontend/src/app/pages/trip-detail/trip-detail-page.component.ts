@@ -5,8 +5,8 @@ import { inject } from '@angular/core';
 @Component({
   selector: 'app-trip-detail-page',
   standalone: true,
-  templateUrl: './trip-detail-page.html',
-  styleUrl: './trip-detail-page.css',
+  templateUrl: './trip-detail-page.component.html',
+  styleUrl: './trip-detail-page.component.css',
 })
 export class TripDetailPageComponent {
   private readonly route = inject(ActivatedRoute);
