@@ -1,10 +1,8 @@
 import { Component, Input } from '@angular/core';
-import { ButtonComponent } from '../button/button.component';
 
 @Component({
   selector: 'app-trip-card',
   standalone: true,
-  imports: [ButtonComponent],
   templateUrl: './trip-card.component.html',
   styleUrl: './trip-card.component.css',
 })

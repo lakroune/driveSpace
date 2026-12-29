@@ -1,0 +1,15 @@
+.app-link {
+  color: #2563eb;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.app-link:hover {
+  color: #1d4ed8;
+  text-decoration: underline;
+}
+
+.app-link:focus-visible {
+  outline: 3px solid rgb(37 99 235 / 35%);
+  outline-offset: 2px;
+}
