@@ -1,8 +1,8 @@
 import { Component } from '@angular/core';
-import { ButtonComponent } from '../../shared/button/button.component';
-import { TripCardComponent } from '../../shared/card/trip-card.component';
-import { InputComponent } from '../../shared/input/input.component';
-import { LinkComponent } from '../../shared/link/link.component';
+import { ButtonComponent } from '../../components/button/button.component';
+import { TripCardComponent } from '../../components/card/trip-card.component';
+import { InputComponent } from '../../components/input/input.component';
+import { LinkComponent } from '../../components/link/link.component';
 
 @Component({
   selector: 'app-trips-page',
