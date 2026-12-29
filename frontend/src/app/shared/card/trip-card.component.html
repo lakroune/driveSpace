@@ -1,12 +1,47 @@
-<article class="card">
+<article class="card" [class.card--complete]="status === 'COMPLET'">
   <div class="card__header">
     <h2 class="card__title">{{ title }}</h2>
     <h3 class="card__subtitle">{{ subtitle }}</h3>
   </div>
 
-  @if (content) {
-  <a class="card__content">{{ content }}</a>
+  <div class="card__route">
+    @if (departure) {
+      <span>{{ departure }}</span>
+    }
+    @if (departure && arrival) {
+      <span aria-hidden="true">→</span>
+    }
+    @if (arrival) {
+      <span>{{ arrival }}</span>
+    }
+  </div>
+
+  <div class="card__details">
+    @if (date) {
+      <span>{{ date }}</span>
+    }
+    @if (time) {
+      <span>{{ time }}</span>
+    }
+    @if (price !== null) {
+      <span>{{ price }} DH</span>
+    }
+    @if (seatsRemaining !== null) {
+      <span>{{ seatsRemaining }} place(s) restante(s)</span>
+    }
+  </div>
+
+  @if (status) {
+    <span class="card__status">{{ status }}</span>
   }
 
-  
+  @if (content) {
+    <p class="card__content">{{ content }}</p>
+  }
+
+  @if (actionLabel) {
+    <button type="button" class="card__action" [disabled]="status === 'COMPLET'">
+      {{ actionLabel }}
+    </button>
+  }
 </article>

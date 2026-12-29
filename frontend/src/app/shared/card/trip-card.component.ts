@@ -10,5 +10,12 @@ export class TripCardComponent {
   @Input() title = '';
   @Input() subtitle = '';
   @Input() content = '';
+  @Input() departure = '';
+  @Input() arrival = '';
+  @Input() date = '';
+  @Input() time = '';
+  @Input() price: number | null = null;
+  @Input() seatsRemaining: number | null = null;
+  @Input() status = '';
   @Input() actionLabel = '';
 }
