@@ -1,18 +1,25 @@
 <main class="trip-detail-page">
-  <h1>Détail du trajet</h1>
+  @if (loading()) {
+  <app-loading message="Chargement du trajet..."></app-loading>
+  } @else if (error()) {
+  <p class="error-message">{{ error() }}</p>
+  } @else if (trip(); as currentTrip) {
+  <h1>Detail du trajet</h1>
+  <p class="trip-id">Trajet n° {{ currentTrip.id }}</p>
 
-  <p class="trip-id">Trajet n° {{ tripId }}</p>
-
-  <section class="trip-summary" aria-label="Résumé du trajet">
-    <h2>{{ departure }} → {{ arrival }}</h2>
-    <p>Départ : {{ departureTime }}</p>
-    <p>Arrivée : {{ arrivalTime }}</p>
-    <p>Prix par place : {{ pricePerPlace }} DH</p>
-    <p>Places restantes : {{ remainingSeats }}</p>
+  <section class="trip-summary" aria-label="Resume du trajet">
+    <h2>{{ currentTrip.departureCity }} → {{ currentTrip.arrivalCity }}</h2>
+    <p>Depart : {{ currentTrip.departureTime | date: 'dd/MM/yyyy' }} a {{ currentTrip.departureTime | date: 'HH:mm' }}
+    </p>
+    <p>Places proposees : {{ currentTrip.offeredSeats }}</p>
+    <p>Statut : {{ currentTrip.status }}</p>
   </section>
 
-  <section class="trip-segment" aria-label="Prix du segment">
-    <h2>Réserver un segment</h2>
-    <p>Prix calculé : {{ segmentPrice }} DH</p>
+  <section class="trip-segment" aria-label="Parcours du trajet">
+    <h2>Etapes et prix</h2>
+    @for (stop of currentTrip.stopPoints; track stop.id) {
+    <p>{{ stop.stopOrder }}. {{ stop.city }} — {{ stop.passageTime }} — {{ stop.priceFromDeparture }} DH</p>
+    }
   </section>
+  }
 </main>

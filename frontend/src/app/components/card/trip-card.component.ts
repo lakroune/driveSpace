@@ -10,12 +10,12 @@ import { RouterLink } from '@angular/router';
 })
 export class TripCardComponent {
   @Input() title = '';
-  @Input() subtitle = '';
+  @Input() subtitle: string | null = '';
   @Input() content = '';
   @Input() departure = '';
   @Input() arrival = '';
-  @Input() date = '';
-  @Input() time = '';
+  @Input() date: string | null = '';
+  @Input() time: string | null = '';
   @Input() price: number | null = null;
   @Input() seatsRemaining: number | null = null;
   @Input() status = '';
