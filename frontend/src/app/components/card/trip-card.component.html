@@ -40,7 +40,11 @@
   }
 
   @if (actionLabel) {
-    <button type="button" class="card__action" [disabled]="status === 'COMPLET'">
+    <button
+      type="button"
+      class="card__action"
+      [routerLink]="detailsRoute"
+      [disabled]="status === 'COMPLET'">
       {{ actionLabel }}
     </button>
   }

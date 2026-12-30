@@ -20,11 +20,10 @@
         [time]="trip.departureTime"
         [seatsRemaining]="trip.offeredSeats"
         [status]="trip.status"
+        [detailsRoute]="['/trips', trip.id]"
         actionLabel="Voir le détail">
       </app-trip-card>
     }
   </section>
   }
-  
-  <app-link label="Voir tous les trajets" route="/trips/1"></app-link>
 </main>
