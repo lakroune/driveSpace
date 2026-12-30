@@ -11,12 +11,37 @@
     <h2>{{ currentTrip.departureCity }} → {{ currentTrip.arrivalCity }}</h2>
     <p>Depart : {{ currentTrip.departureTime | date: 'dd/MM/yyyy' }} a {{ currentTrip.departureTime | date: 'HH:mm' }}
     </p>
-    <p>Places proposees : {{ currentTrip.offeredSeats }}</p>
+    <p>Conducteur : #{{ currentTrip.conductorId }}</p>
+    <p>Vehicule : #{{ currentTrip.vehicleId }}</p>
+    <p>Places restantes : {{ currentTrip.offeredSeats }}</p>
     <p>Statut : {{ currentTrip.status }}</p>
   </section>
 
   <section class="trip-segment" aria-label="Parcours du trajet">
-    <h2>Etapes et prix</h2>
+    <h2>Choisir le segment</h2>
+    <label>
+      Point de montee
+      <select [value]="pickupId()" (change)="pickupId.set(+$any($event.target).value)">
+        @for (stop of currentTrip.stopPoints; track stop.id) {
+        <option [value]="stop.id">{{ stop.city }} - {{ stop.passageTime | date: 'HH:mm' }}</option>
+        }
+      </select>
+    </label>
+    <label>
+      Point de descente
+      <select [value]="dropoffId()" (change)="dropoffId.set(+$any($event.target).value)">
+        @for (stop of currentTrip.stopPoints; track stop.id) {
+        <option [value]="stop.id">{{ stop.city }} - {{ stop.passageTime | date: 'HH:mm' }}</option>
+        }
+      </select>
+    </label>
+    <label>
+      Nombre de places
+      <input type="number" min="1" [max]="currentTrip.offeredSeats" [value]="seats()" (input)="seats.set(+$any($event.target).value)" />
+    </label>
+    <p class="segment-price">Prix du segment : {{ segmentPrice() }} DH</p>
+
+    <h2>Parcours</h2>
     @for (stop of currentTrip.stopPoints; track stop.id) {
     <p>{{ stop.stopOrder }}. {{ stop.city }} — {{ stop.passageTime }} — {{ stop.priceFromDeparture }} DH</p>
     }

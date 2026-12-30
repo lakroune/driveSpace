@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
 import { LoadingComponent } from '../../components/loading/loading.component';
@@ -18,8 +18,22 @@ export class TripDetailPageComponent {
 
   readonly tripId = this.route.snapshot.paramMap.get('id') ?? '';
   readonly trip = signal<Trip | null>(null);
+  readonly pickupId = signal<number | null>(null);
+  readonly dropoffId = signal<number | null>(null);
+  readonly seats = signal(1);
   readonly loading = signal(true);
   readonly error = signal('');
+  readonly segmentPrice = computed(() => {
+    const currentTrip = this.trip();
+    const pickup = currentTrip?.stopPoints.find((stop) => stop.id === this.pickupId());
+    const dropoff = currentTrip?.stopPoints.find((stop) => stop.id === this.dropoffId());
+
+    if (!pickup || !dropoff || pickup.stopOrder >= dropoff.stopOrder) {
+      return 0;
+    }
+
+    return (dropoff.priceFromDeparture - pickup.priceFromDeparture) * this.seats();
+  });
 
   constructor() {
     if (!this.tripId) {
@@ -31,6 +45,8 @@ export class TripDetailPageComponent {
     this.tripsService.getById(this.tripId).subscribe({
       next: (trip) => {
         this.trip.set(trip);
+        this.pickupId.set(trip.stopPoints[0]?.id ?? null);
+        this.dropoffId.set(trip.stopPoints.at(-1)?.id ?? null);
         this.loading.set(false);
       },
       error: () => {
