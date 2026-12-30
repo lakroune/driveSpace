@@ -1,6 +1,5 @@
 import { Component, inject, signal } from '@angular/core';
 import { TripCardComponent } from '../../components/card/trip-card.component';
-import { LinkComponent } from '../../components/link/link.component';
 import { LoadingComponent } from '../../components/loading/loading.component';
 import { Trip } from '../../models/trip';
 import { TripsService } from '../../services/trips';
@@ -8,7 +7,7 @@ import { TripsService } from '../../services/trips';
 @Component({
   selector: 'app-trips-page',
   standalone: true,
-  imports: [TripCardComponent, LinkComponent, LoadingComponent],
+  imports: [TripCardComponent, LoadingComponent],
   templateUrl: './trips-page.component.html',
   styleUrl: './trips-page.component.css',
 })
