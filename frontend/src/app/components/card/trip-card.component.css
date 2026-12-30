@@ -53,11 +53,16 @@
 .card--complete {
   border-color: #fca5a5;
   background: #fff7f7;
+  box-shadow: 0 4px 12px rgb(185 28 28 / 16%);
 }
 
 .card--complete .card__status {
   background: #fee2e2;
   color: #b91c1c;
+}
+
+.card--complete .card__action {
+  background: #94a3b8;
 }
 
 .card__title {

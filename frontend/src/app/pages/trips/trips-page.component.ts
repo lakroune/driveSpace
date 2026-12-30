@@ -23,7 +23,9 @@ export class TripsPageComponent {
 
     return this.trips().filter((trip) =>
       trip.departureCity.toLowerCase().includes(departure)
-      && trip.arrivalCity.toLowerCase().includes(arrival),
+      && trip.arrivalCity.toLowerCase().includes(arrival)
+      && trip.stopPoints.findIndex((stop) => stop.city === trip.departureCity)
+        < trip.stopPoints.findIndex((stop) => stop.city === trip.arrivalCity),
     );
   });
   readonly loading = signal(true);
