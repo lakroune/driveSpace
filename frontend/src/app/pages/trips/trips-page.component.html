@@ -5,12 +5,25 @@
     <app-loading message="Chargement des trajets..."></app-loading>
   } @else if (error()) {
     <p class="error-message">{{ error() }}</p>
-  } @else if (trips().length === 0) {
-    <p>Aucun trajet trouvé.</p>
   } @else {
+    <form class="trip-filters" aria-label="Filtrer les trajets">
+      <label>
+        Ville de depart
+        <input type="search" placeholder="Ex. Casablanca" [value]="departureFilter()" (input)="departureFilter.set($any($event.target).value)" />
+      </label>
+      <label>
+        Ville d'arrivee
+        <input type="search" placeholder="Ex. Rabat" [value]="arrivalFilter()" (input)="arrivalFilter.set($any($event.target).value)" />
+      </label>
+    </form>
+  }
+
+  @if (!loading() && !error() && filteredTrips().length === 0) {
+    <p>Aucun trajet trouvé.</p>
+  } @else if (!loading() && !error()) {
   <section class="trips-grid" aria-label="Liste des trajets">
 
-    @for (trip of trips(); track trip.id) {
+    @for (trip of filteredTrips(); track trip.id) {
       <app-trip-card
         [title]="trip.departureCity + ' → ' + trip.arrivalCity"
         [subtitle]="trip.departureTime | date: 'dd/MM/yyyy'"

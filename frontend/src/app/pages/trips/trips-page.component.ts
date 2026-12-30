@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { TripCardComponent } from '../../components/card/trip-card.component';
 import { LoadingComponent } from '../../components/loading/loading.component';
@@ -15,6 +15,17 @@ import { TripsService } from '../../services/trips';
 export class TripsPageComponent {
   private readonly tripsService = inject(TripsService);
   readonly trips = signal<Trip[]>([]);
+  readonly departureFilter = signal('');
+  readonly arrivalFilter = signal('');
+  readonly filteredTrips = computed(() => {
+    const departure = this.departureFilter().trim().toLowerCase();
+    const arrival = this.arrivalFilter().trim().toLowerCase();
+
+    return this.trips().filter((trip) =>
+      trip.departureCity.toLowerCase().includes(departure)
+      && trip.arrivalCity.toLowerCase().includes(arrival),
+    );
+  });
   readonly loading = signal(true);
   readonly error = signal('');
 
