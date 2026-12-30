@@ -11,4 +11,8 @@ export class TripsService {
   getAll(): Observable<Trip[]> {
     return this.http.get<Trip[]>(this.apiUrl);
   }
+
+  getById(id: string): Observable<Trip> {
+    return this.http.get<Trip>(`${this.apiUrl}/${id}`);
+  }
 }
