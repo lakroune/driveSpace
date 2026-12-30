@@ -40,6 +40,7 @@ public class SecurityConfig {
             "/api/auth/register/conducteur", "/api/auth/register/passager").permitAll()
 
         .requestMatchers("/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**").permitAll()
+        .requestMatchers(HttpMethod.GET, "/api/trip", "/api/trip/*").permitAll()
 
         .requestMatchers(HttpMethod.GET, "/api/conductors", "/api/conductors/search/**").hasAnyRole("CONDUCTEUR", "PASSAGER")
         .requestMatchers(HttpMethod.GET, "/api/passengers", "/api/passengers/search/**").hasAnyRole("CONDUCTEUR", "PASSAGER")
