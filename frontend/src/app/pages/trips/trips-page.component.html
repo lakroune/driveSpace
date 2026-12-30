@@ -13,11 +13,12 @@
     @for (trip of trips(); track trip.id) {
       <app-trip-card
         [title]="trip.departureCity + ' → ' + trip.arrivalCity"
-        [subtitle]="trip.departureTime"
+        [subtitle]="trip.departureTime | date: 'dd/MM/yyyy'"
         [departure]="trip.departureCity"
         [arrival]="trip.arrivalCity"
-        [date]="trip.departureTime"
-        [time]="trip.departureTime"
+        [date]="trip.departureTime | date: 'dd/MM/yyyy'"
+        [time]="trip.departureTime | date: 'HH:mm'"
+        [price]="trip.stopPoints[trip.stopPoints.length - 1]?.priceFromDeparture ?? null"
         [seatsRemaining]="trip.offeredSeats"
         [status]="trip.status"
         [detailsRoute]="['/trips', trip.id]"
