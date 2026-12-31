@@ -11,7 +11,7 @@ import { TripsService } from '../../services/trips';
   imports: [DatePipe, LoadingComponent],
   templateUrl: './trip-detail-page.component.html',
   styleUrl: './trip-detail-page.component.css',
-})
+}) 
 export class TripDetailPageComponent {
   private readonly route = inject(ActivatedRoute);
   private readonly tripsService = inject(TripsService);
@@ -28,6 +28,8 @@ export class TripDetailPageComponent {
     const pickup = currentTrip?.stopPoints.find((stop) => stop.id === this.pickupId());
     const dropoff = currentTrip?.stopPoints.find((stop) => stop.id === this.dropoffId());
 
+
+    
     if (!pickup || !dropoff || pickup.stopOrder >= dropoff.stopOrder) {
       return 0;
     }

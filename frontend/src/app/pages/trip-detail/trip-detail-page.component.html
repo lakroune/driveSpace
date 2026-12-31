@@ -23,7 +23,7 @@
       Point de montee
       <select [value]="pickupId()" (change)="pickupId.set(+$any($event.target).value)">
         @for (stop of currentTrip.stopPoints; track stop.id) {
-        <option [value]="stop.id">{{ stop.city }} - {{ stop.passageTime | date: 'HH:mm' }}</option>
+        <option [value]="stop.id">{{ stop.city }} - {{ stop.passageTime }}</option>
         }
       </select>
     </label>
@@ -31,7 +31,7 @@
       Point de descente
       <select [value]="dropoffId()" (change)="dropoffId.set(+$any($event.target).value)">
         @for (stop of currentTrip.stopPoints; track stop.id) {
-        <option [value]="stop.id">{{ stop.city }} - {{ stop.passageTime | date: 'HH:mm' }}</option>
+        <option [value]="stop.id">{{ stop.city }} - {{ stop.passageTime }}</option>
         }
       </select>
     </label>
