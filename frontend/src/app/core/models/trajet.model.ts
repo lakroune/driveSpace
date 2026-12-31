@@ -1,10 +1,4 @@
-export interface StopPoint {
-  id: number;
-  city: string;
-  stopOrder: number;
-  passageTime: string;
-  priceFromDeparture: number;
-}
+import { PointArret } from './point-arret.model';
 
 export interface Trip {
   id: number;
@@ -15,5 +9,5 @@ export interface Trip {
   departureTime: string;
   offeredSeats: number;
   status: string;
-  stopPoints: StopPoint[];
+  stopPoints: PointArret[];
 }

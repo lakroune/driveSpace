@@ -1,8 +1,8 @@
 import { Routes } from '@angular/router';
-import { TripDetailPageComponent } from './pages/trip-detail/trip-detail-page.component';
-import { TripsPageComponent } from './pages/trips/trips-page.component';
+import { TrajetDetailComponent } from './features/trajets/components/trajet-detail/trajet-detail';
+import { TrajetListComponent } from './features/trajets/components/trajet-list/trajet-list';
 
 export const routes: Routes = [
-  { path: '', component: TripsPageComponent },
-  { path: 'trips/:id', component: TripDetailPageComponent },
+  { path: '', component: TrajetListComponent },
+  { path: 'trips/:id', component: TrajetDetailComponent },
 ];

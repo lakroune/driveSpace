@@ -1,5 +1,4 @@
 <main class="trips-page">
-  <h1>Trajets</h1>
   
   @if (loading()) {
     <app-loading message="Chargement des trajets..."></app-loading>
@@ -17,6 +16,7 @@
       </label>
     </form>
   }
+
 
   @if (!loading() && !error() && filteredTrips().length === 0) {
     <p>Aucun trajet trouvé.</p>

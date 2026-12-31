@@ -5,8 +5,8 @@ import { RouterLink } from '@angular/router';
   selector: 'app-trip-card',
   standalone: true,
   imports: [RouterLink],
-  templateUrl: './trip-card.component.html',
-  styleUrl: './trip-card.component.css',
+  templateUrl: './trajet-card.html',
+  styleUrl: './trajet-card.css',
 })
 export class TripCardComponent {
   @Input() title = '';

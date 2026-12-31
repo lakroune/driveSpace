@@ -1,18 +1,26 @@
 <main class="trip-detail-page">
   @if (loading()) {
   <app-loading message="Chargement du trajet..."></app-loading>
-  } @else if (error()) {
+  }
+
+  @else if (error()) {
   <p class="error-message">{{ error() }}</p>
-  } @else if (trip(); as currentTrip) {
+  }
+
+  @else if (trip(); as currentTrip) {
   <h1>Detail du trajet</h1>
   <p class="trip-id">Trajet n° {{ currentTrip.id }}</p>
 
   <section class="trip-summary" aria-label="Resume du trajet">
+
     <h2>{{ currentTrip.departureCity }} → {{ currentTrip.arrivalCity }}</h2>
-    <p>Depart : {{ currentTrip.departureTime | date: 'dd/MM/yyyy' }} a {{ currentTrip.departureTime | date: 'HH:mm' }}
+
+    <p>
+      Depart : {{ currentTrip.departureTime | date: 'dd/MM/yyyy' }} a {{ currentTrip.departureTime | date: 'HH:mm' }}
     </p>
-    <p>Conducteur : #{{ currentTrip.conductorId }}</p>
-    <p>Vehicule : #{{ currentTrip.vehicleId }}</p>
+
+    <p>Conducteur : {{ currentTrip.conductorId }}</p>
+    <p>Vehicule :  {{ currentTrip.vehicleId }}</p>
     <p>Places restantes : {{ currentTrip.offeredSeats }}</p>
     <p>Statut : {{ currentTrip.status }}</p>
   </section>
@@ -37,7 +45,8 @@
     </label>
     <label>
       Nombre de places
-      <input type="number" min="1" [max]="currentTrip.offeredSeats" [value]="seats()" (input)="seats.set(+$any($event.target).value)" />
+      <input type="number" min="1" [max]="currentTrip.offeredSeats" [value]="seats()"
+        (input)="seats.set(+$any($event.target).value)" />
     </label>
     <p class="segment-price">Prix du segment : {{ segmentPrice() }} DH</p>
 
